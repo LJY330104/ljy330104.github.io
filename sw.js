@@ -14,7 +14,7 @@
       不版本号 +1 的话，老访客会一直看着旧缓存。
    ============================================================ */
 
-const CACHE_VERSION = 'v3.3.0';
+const CACHE_VERSION = 'v3.4.0';
 const CACHE_PREFIX = 'yyy-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -26,6 +26,7 @@ const PRECACHE = [
   './academic.html',
   './now.html',
   './blog.html',
+  './content/posts.json',
   './manifest.json',
   './websrc/favicon-32.png',
   './websrc/favicon.ico',
@@ -90,6 +91,23 @@ self.addEventListener('fetch', (event) => {
           status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }
         });
+      }
+    })());
+    return;
+  }
+
+  /* ---------- content/ 目录：network-first ----------
+     博客正文和目录都可能刚改完，先拿最新的；离线才回落到缓存。 */
+  if (url.pathname.indexOf('/content/') !== -1) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const fresh = await fetch(request);
+        if (fresh && fresh.ok) cache.put(request, fresh.clone());
+        return fresh;
+      } catch (e) {
+        const cached = await cache.match(request);
+        return cached || new Response('', { status: 504, statusText: 'Gateway Timeout' });
       }
     })());
     return;

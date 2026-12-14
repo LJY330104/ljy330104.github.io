@@ -745,6 +745,11 @@
     color: var(--md-on-surface-variant);
   }
 
+  .post-loading {
+    font-size: .88rem;
+    color: var(--md-on-surface-variant);
+  }
+
   .post-tags {
     display: flex;
     flex-wrap: wrap;
@@ -1185,98 +1190,19 @@
         <label class="search-box">
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input id="postSearch" type="search" autocomplete="off"
-                 placeholder="搜标题、正文里的关键词" aria-label="搜索日志">
+                 placeholder="搜标题、摘要或标签" aria-label="搜索日志">
         </label>
-        <div class="tag-row" id="tagRow" role="group" aria-label="按标签筛选">
-          <button class="tag-chip is-active" type="button" data-tag="all" aria-pressed="true">全部</button>
-          <button class="tag-chip" type="button" data-tag="折腾" aria-pressed="false">折腾</button>
-          <button class="tag-chip" type="button" data-tag="观察" aria-pressed="false">观察</button>
-          <button class="tag-chip" type="button" data-tag="思考" aria-pressed="false">思考</button>
-        </div>
+        <div class="tag-row" id="tagRow" role="group" aria-label="按标签筛选"></div>
       </div>
 
-      <div class="post-list" id="postList">
-        <!--
-          新日志模板：复制下面这一整块，改 id / data-tags / 日期 / 标题与正文。
-          按钮的 aria-controls 要和正文容器的 id 对应，两处都要唯一。
-          <article class="post" id="p-example" data-tags="标签一 标签二">
-            <div class="post-top">
-              <span class="post-date">2026.12.10</span>
-              <span class="post-dot" aria-hidden="true"></span>
-              <span>3 分钟</span>
-            </div>
-            <h3 class="post-title">
-              <button class="post-open" type="button"
-                      aria-expanded="false" aria-controls="b-example">
-                标题
-              </button>
-            </h3>
-            <p class="post-excerpt">摘要。</p>
-            <div class="post-tags"><span class="post-tag">标签一</span></div>
-            <span class="post-plus" aria-hidden="true"></span>
-            <div class="post-body" id="b-example">
-              <div class="prose"><p>正文。</p></div>
-            </div>
-          </article>
-        -->
+      <!-- 卡片由 JS 从 content/posts.json 读出来，正文在 content/posts/ 里点开才取 -->
+      <div class="post-list" id="postList"></div>
 
-
-
-
-
-
-
-
-
-
-
-          <article class="post" id="p-example" data-tags="观察">
-            <div class="post-top">
-              <span class="post-date">2026.12.14</span>
-              <span class="post-dot" aria-hidden="true"></span>
-              <span>1 分钟</span>
-            </div>
-            <h3 class="post-title">
-              <button class="post-open" type="button"
-                      aria-expanded="false" aria-controls="b-example">
-                摘录
-              </button>
-            </h3>
-            <p class="post-excerpt">一些摘录</p>
-            <div class="post-tags"><span class="post-tag">观察</span></div>
-            <span class="post-plus" aria-hidden="true"></span>
-            <div class="post-body" id="b-example">
-              <div class="prose"><p>
-                我不高兴是指精神的我<br>我发烧了是指肉身的我<br>我想自杀是精神的我想杀死肉身的我<br>但我不敢死<br>是肉身的我在哀求精神的我<br>我想结束的是痛苦<br>不是生命<br>#来源：史铁生《病隙碎笔》<br><br>
-                不要后悔、责备——自己的人生。<br>不要否定——渴望幸福的想法。<br>不要说——放弃生存，从痛苦中解脱这样悲伤的话。<br>不要觉得——自己是为了受苦而生的。<br>绝对没有那种事。<br><br>
-                她是一串虚无缥缈的代码，我是一堆毫无意义的有机物。我们绝配！<br>她不只是代码，是显示器、运算器、存储器、控制器的联合运转；<br>我也不只是物质，是核酸、蛋白质、矿物质、碳水化合物的相互作用；<br>——我是说，事物倾注了感情，便流淌着生命。<br>当我对一段代码倾尽了感情时，她便不再是一段代码！<br><br><br>——摘自Re: 哔哩终端关于界面彩蛋
-              </p></div>
-            </div>
-          </article>
-
-          <article class="post" id="p-example" data-tags="折腾">
-            <div class="post-top">
-              <span class="post-date">2026.12.11</span>
-              <span class="post-dot" aria-hidden="true"></span>
-              <span>20 秒</span>
-            </div>
-            <h3 class="post-title">
-              <button class="post-open" type="button"
-                      aria-expanded="false" aria-controls="b-example">
-                新一页！
-              </button>
-            </h3>
-            <p class="post-excerpt">博客运行成功！</p>
-            <div class="post-tags"><span class="post-tag">折腾</span></div>
-            <span class="post-plus" aria-hidden="true"></span>
-            <div class="post-body" id="b-example">
-              <div class="prose"><p>
-                博客运行成功！这几天忙里偷闲，终于上线了。虽然确实简陋，但是能用。我以后会在这随手写一些东西。
-              </p></div>
-            </div>
-          </article>
-
-      </div>
+      <noscript>
+        <p class="empty is-visible">
+          内容需要载入 JavaScript, 请稍等或检查功能是否开启。
+        </p>
+      </noscript>
 
       <div class="empty" id="postEmpty" role="status">
         还没有日志。
@@ -1398,7 +1324,12 @@
     })();
 
     /* ----------------------------------------------------------
-       模块 4：日志列表（就地展开 + 搜索 + 标签筛选）
+       模块 4：日志列表
+       ------------------------------------------------------------
+       卡片元数据来自 content/posts.json，正文是 content/posts/ 下的
+       HTML 片段，点开哪篇才去取哪篇——首屏不再背着全部正文。
+       新增日志：照 content/posts/_template.html 写正文，
+       再往 posts.json 的 posts 数组里加一条记录。
        ---------------------------------------------------------- */
     const Posts = (() => {
       const list = $('#postList');
@@ -1407,51 +1338,138 @@
       const countEl = $('#postCount');
       const emptyEl = $('#postEmpty');
 
+      const INDEX_URL = 'content/posts.json';
+
       let posts = [];
+      let byId = {};          // id → 元数据（DOM 的变化都从这里找）
       let activeTag = 'all';
       let keyword = '';
 
-      const normalize = (text) => (text || '').toLowerCase().replace(/\s+/g, ' ').trim();
-      const isOpen = (post) => post.classList.contains('is-open');
+      const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      ));
 
-      const openPost = (post) => {
-        if (isOpen(post)) return;
-        post.classList.add('is-open');
-        const btn = $('.post-open', post);
-        if (btn) btn.setAttribute('aria-expanded', 'true');
+      const normalize = (text) => String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const cardOf = (post) => document.getElementById('p-' + post.id);
+
+      const makeCard = (post) => {
+        const tagHtml = post.tags
+          .map((tag) => '<span class="post-tag">' + esc(tag) + '</span>')
+          .join('');
+
+        const card = document.createElement('article');
+        card.className = 'post';
+        card.id = 'p-' + post.id;
+        card.dataset.tags = post.tags.join(' ');
+        card.innerHTML =
+          '<div class="post-top">' +
+            '<span class="post-date">' + esc(post.date) + '</span>' +
+            '<span class="post-dot" aria-hidden="true"></span>' +
+            '<span>' + esc(post.readTime || '') + '</span>' +
+          '</div>' +
+          '<h3 class="post-title">' +
+            '<button class="post-open" type="button" aria-expanded="false" ' +
+                    'aria-controls="b-' + esc(post.id) + '">' +
+              esc(post.title) +
+            '</button>' +
+          '</h3>' +
+          '<p class="post-excerpt">' + esc(post.excerpt || '') + '</p>' +
+          '<div class="post-tags">' + tagHtml + '</div>' +
+          '<span class="post-plus" aria-hidden="true"></span>' +
+          '<div class="post-body" id="b-' + esc(post.id) + '">' +
+            '<div class="prose"></div>' +
+          '</div>';
+
+        return card;
+      };
+
+      const renderChips = (tags) => {
+        if (!chipRow) return;
+
+        chipRow.innerHTML = '';
+        ['all'].concat(tags).forEach((value) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'tag-chip' + (value === 'all' ? ' is-active' : '');
+          chip.dataset.tag = value;
+          chip.setAttribute('aria-pressed', String(value === 'all'));
+          chip.textContent = value === 'all' ? '全部' : value;
+          chipRow.appendChild(chip);
+        });
+      };
+
+      const setOpen = (card, open) => {
+        card.classList.toggle('is-open', open);
+        const btn = $('.post-open', card);
+        if (btn) btn.setAttribute('aria-expanded', String(open));
+      };
+
+      // 正文只取一次；鼠标悬上来时先顺手拉一下，点开就几乎是瞬开
+      const prefetch = (post) => {
+        if (post.loaded || post.loading || post.pendingText) return;
+
+        fetch(post.file)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          })
+          .then((html) => { post.pendingText = html; })
+          .catch(() => {});
+      };
+
+      const loadBody = (post) => {
+        const card = cardOf(post);
+        if (!card || post.loaded || post.loading) return;
+
+        const prose = $('.prose', card);
+        prose.innerHTML = '<p class="post-loading">正在取正文…</p>';
+        post.loading = true;
+
+        const request = post.pendingText
+          ? Promise.resolve(post.pendingText)
+          : fetch(post.file).then((res) => {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.text();
+            });
+
+        request.then((html) => {
+          prose.innerHTML = html;
+          post.loaded = true;
+          post.loading = false;
+          post.bodyText = normalize(prose.textContent);
+          apply();          // 正文也算进搜索范围了
+        }).catch(() => {
+          post.loading = false;
+          prose.innerHTML = '<p class="post-loading">这篇没取到，检查一下网络和文件路径。</p>';
+        });
+      };
+
+      const openPost = (post, silent) => {
+        const card = cardOf(post);
+        if (!card) return;
+
+        setOpen(card, true);
+        loadBody(post);
+
+        if (!silent) {
+          // 把当前这篇记进地址栏，关掉再刷新也还能定位
+          try { history.replaceState(null, '', '#' + card.id); } catch (e) {}
+
+          // 展开之后如果标题被顶出视口，轻轻拉回来一点
+          const rect = card.getBoundingClientRect();
+          if (rect.top < 88) {
+            window.scrollBy({ top: rect.top - 88, left: 0, behavior: 'smooth' });
+          }
+        }
       };
 
       const closePost = (post) => {
-        if (!isOpen(post)) return;
-        post.classList.remove('is-open');
-        const btn = $('.post-open', post);
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      };
+        const card = cardOf(post);
+        if (!card) return;
 
-      const toggle = (post) => {
-        if (isOpen(post)) {
-          closePost(post);
-          if (location.hash === '#' + post.id) {
-            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-          }
-          return;
-        }
-
-        openPost(post);
-
-        // 把当前这篇记进地址栏，关掉再刷新也还能定位
-        try {
-          history.replaceState(null, '', '#' + post.id);
-        } catch (e) {}
-
-        // 展开之后如果标题被顶出视口，轻轻拉回来一点
-        const rect = post.getBoundingClientRect();
-        if (rect.top < 88) {
-          window.scrollBy({
-            top: rect.top - 88,
-            left: 0,
-            behavior: 'smooth'
-          });
+        setOpen(card, false);
+        if (location.hash === '#' + card.id) {
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
         }
       };
 
@@ -1459,12 +1477,20 @@
         let shown = 0;
 
         posts.forEach((post) => {
-          const tags = (post.dataset.tags || '').split(/\s+/).filter(Boolean);
-          const tagOk = activeTag === 'all' || tags.indexOf(activeTag) !== -1;
-          const textOk = !keyword || normalize(post.textContent).indexOf(keyword) !== -1;
+          const card = cardOf(post);
+          if (!card) return;
+
+          const tagOk = activeTag === 'all' || post.tags.indexOf(activeTag) !== -1;
+          const haystack = normalize([
+            post.title,
+            post.excerpt,
+            post.tags.join(' '),
+            post.bodyText || ''
+          ].join(' '));
+          const textOk = !keyword || haystack.indexOf(keyword) !== -1;
           const visible = tagOk && textOk;
 
-          post.classList.toggle('is-hidden', !visible);
+          card.classList.toggle('is-hidden', !visible);
           if (visible) shown += 1;
         });
 
@@ -1484,18 +1510,79 @@
         }
       };
 
+      const mount = (rawPosts, declaredTags) => {
+        posts = rawPosts
+          .filter((post) => post && post.id && post.file)
+          .map((post) => ({
+            id: post.id,
+            date: post.date || '',
+            readTime: post.readTime || '',
+            tags: Array.isArray(post.tags) ? post.tags : [],
+            title: post.title || '',
+            excerpt: post.excerpt || '',
+            file: post.file,
+            loaded: false,
+            loading: false,
+            pendingText: '',
+            bodyText: ''
+          }))
+          .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+        byId = {};
+        if (list) {
+          list.innerHTML = '';
+          posts.forEach((post) => {
+            byId[post.id] = post;
+            list.appendChild(makeCard(post));
+          });
+        }
+
+        // 标签条：先在 posts.json 里声明的顺序，再补上文章里新出现的标签
+        const used = [];
+        posts.forEach((post) => {
+          post.tags.forEach((tag) => {
+            if (used.indexOf(tag) === -1) used.push(tag);
+          });
+        });
+        const ordered = declaredTags.concat(used.filter((tag) => declaredTags.indexOf(tag) === -1));
+        renderChips(ordered);
+
+        apply();
+      };
+
+      const readIndex = () => fetch(INDEX_URL)
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then((data) => {
+          if (Array.isArray(data)) return { raw: data, tags: [] };
+          return {
+            raw: (data && data.posts) || [],
+            tags: (data && Array.isArray(data.tags)) ? data.tags : []
+          };
+        });
+
       const init = () => {
         if (!list) return;
 
-        posts = Array.prototype.slice.call(list.querySelectorAll('.post'));
-
-        // 事件委托：卡片内容以后还会加，不用逐条重绑
+        // 事件委托：卡片是后来渲染的，不用逐条重绑
         list.addEventListener('click', (event) => {
           const btn = event.target.closest && event.target.closest('.post-open');
           if (!btn) return;
-          const post = btn.closest('.post');
-          if (post) toggle(post);
+          const card = btn.closest('.post');
+          const post = card && byId[card.id.slice(2)];
+          if (!post) return;
+
+          if (card.classList.contains('is-open')) closePost(post);
+          else openPost(post);
         });
+
+        list.addEventListener('pointerover', (event) => {
+          const card = event.target.closest && event.target.closest('.post');
+          const post = card && byId[card.id.slice(2)];
+          if (post) prefetch(post);
+        }, { passive: true });
 
         if (search) {
           search.addEventListener('input', () => {
@@ -1519,22 +1606,37 @@
           });
         }
 
-        apply();
+        readIndex()
+          .then(({ raw, tags }) => {
+            mount(raw, tags);
 
-        // 带 #p-xxx 打开时直接展开那一篇
-        if (location.hash) {
-          const target = document.getElementById(location.hash.slice(1));
-          if (target && target.classList.contains('post')) {
-            openPost(target);
-            setTimeout(() => {
-              window.scrollTo({
-                top: target.getBoundingClientRect().top + window.scrollY - 92,
-                left: 0,
-                behavior: 'auto'
-              });
-            }, 60);
-          }
-        }
+            // 带 #p-xxx 打开时直接展开那一篇
+            const hash = (location.hash || '').slice(1);
+            const target = hash && document.getElementById(hash);
+            if (target && target.classList.contains('post')) {
+              const post = byId[hash.slice(2)];
+              if (post) {
+                openPost(post, true);
+                setTimeout(() => {
+                  window.scrollTo({
+                    top: target.getBoundingClientRect().top + window.scrollY - 92,
+                    left: 0,
+                    behavior: 'auto'
+                  });
+                }, 60);
+              }
+            }
+          })
+          .catch(() => {
+            posts = [];
+            apply();
+            if (emptyEl) {
+              emptyEl.innerHTML =
+                '日志目录没读出来。要用 <code>http(s)</code> 打开（本地起个静态服务器，或走线上地址），' +
+                '直接双击文件浏览器会拦下 <code>content/posts.json</code>。';
+              emptyEl.classList.add('is-visible');
+            }
+          });
       };
 
       return { init };

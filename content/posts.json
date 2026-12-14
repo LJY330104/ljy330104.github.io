@@ -1,0 +1,31 @@
+{
+  "tags": [
+    "折腾",
+    "观察",
+    "思考"
+  ],
+  "posts": [
+    {
+      "id": "2026-12-14-quotes",
+      "date": "2026.12.14",
+      "readTime": "1 分钟",
+      "tags": [
+        "观察"
+      ],
+      "title": "摘录",
+      "excerpt": "一些摘录",
+      "file": "content/posts/2026-12-14-quotes1.html"
+    },
+    {
+      "id": "2026-12-11-first-post",
+      "date": "2026.12.11",
+      "readTime": "20 秒",
+      "tags": [
+        "折腾"
+      ],
+      "title": "新一页！",
+      "excerpt": "博客运行成功！",
+      "file": "content/posts/2026-12-11-first-post.html"
+    }
+  ]
+}
