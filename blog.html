@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>我的博客</title>
+
+  <!-- ============================================================
+       SEO / 社交分享
+       ============================================================ -->
+  <meta name="description" content="鸢见夜樱的星际日志 —— 折腾设备、写前端、偶尔抬头看星星。没有排期的个人博客，一次一篇。">
+  <meta name="author" content="鸢见夜樱">
+  <link rel="canonical" href="https://ljy330104.github.io/blog.html">
+
+  <!-- 主题色：由 JS 依据当前明暗主题更新 -->
+  <meta name="theme-color" content="#08070E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="鸢见夜樱">
+  <meta property="og:url" content="https://ljy330104.github.io/blog.html">
+  <meta property="og:title" content="我的博客 | 鸢见夜樱">
+  <meta property="og:description" content="折腾设备、记录所见所思。没有排期的个人博客。">
+  <meta property="og:image" content="https://ljy330104.github.io/websrc/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="鸢见夜樱 —— 喜欢折腾电子设备">
+  <meta property="og:locale" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="我的博客 | 鸢见夜樱">
+  <meta name="twitter:description" content="折腾设备、记录所见所思。没有排期的个人博客。">
+  <meta name="twitter:image" content="https://ljy330104.github.io/websrc/og-cover.jpg">
+
+  <link rel="icon" href="/websrc/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/websrc/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/websrc/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/websrc/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- ============================================================
+       博客只有深色。早期就把 color-scheme 定下来，原生控件不闪白；
+       另外从首页跃迁过来时，先铺一层罩子盖住首帧。
+       ============================================================ -->
+  <script>
+    (function () {
+      document.documentElement.style.colorScheme = 'dark';
+
+      // 从首页跃迁过来：先盖住屏幕，再放出「退出跃迁」的动画
+      try {
+        if (sessionStorage.getItem('blog-transition')) {
+          document.documentElement.classList.add('blog-transition-in');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+<style>
+  /* ============================================================
+     1. 设计令牌（深空紫 · 新扁平化 + Material You + 轻新拟物）
+     ------------------------------------------------------------
+     取色：以深空紫作种子色，primary / tertiary 分别是紫与星蓝，
+     背景光晕和星尘都用同一支色板里的色相，不另开颜色。
+     约定：只有可点击的凸起块才做 hover 动画，纯展示的块不要加。
+     ============================================================ */
+  :root {
+    color-scheme: dark;
+
+    --md-primary: #C5C1FF;
+    --md-on-primary: #26207F;
+    --md-primary-container: #3E37A6;
+    --md-on-primary-container: #E4E0FF;
+
+    --md-secondary: #C8C4DF;
+    --md-on-secondary: #323049;
+    --md-secondary-container: #48455F;
+    --md-on-secondary-container: #E4E0FA;
+
+    --md-tertiary: #82D1FF;
+    --md-on-tertiary: #00344A;
+    --md-tertiary-container: #004C6A;
+    --md-on-tertiary-container: #C6E7FF;
+
+    --md-error: #FFB4AB;
+    --md-on-error: #690005;
+
+    --md-surface: #08070E;
+    --md-surface-container-lowest: #050409;
+    --md-surface-container-low: #100F18;
+    --md-surface-container: #15141F;
+    --md-surface-container-high: #201E2C;
+
+    --md-on-surface: #E6E1EB;
+    --md-on-surface-variant: #C9C5D6;
+
+    --md-outline: #938F9F;
+    --md-outline-variant: #46434F;
+
+    /* 新拟物：底色带一点紫，亮面纯白，暗面偏冷紫 */
+    --nm-bg: #15141F;
+    --nm-light: #211F2D;
+    --nm-dark: #0C0B13;
+
+    /* 背景光晕：星云紫 + 星蓝 */
+    --bg-glow-1: rgba(76, 64, 160, 0.40);
+    --bg-glow-2: rgba(24, 76, 120, 0.34);
+    --bg-glow-3: rgba(96, 48, 120, 0.30);
+    --bg-glow-4: rgba(40, 60, 110, 0.28);
+
+    /* 星尘 */
+    --star-color: rgba(255, 255, 255, 0.92);
+    --orbit-line: rgba(168, 186, 236, 0.36);
+
+    --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+    --dur-short: 180ms;
+    --dur-medium: 320ms;
+    --dur-long: 480ms;
+    --dur-extra: 640ms;
+
+    --radius-xs: 8px;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+    --radius-full: 999px;
+
+    --nm-out:
+      4px 4px 10px var(--nm-dark),
+      -4px -4px 10px var(--nm-light);
+    --nm-out-sm:
+      2px 2px 6px var(--nm-dark),
+      -2px -2px 6px var(--nm-light);
+    --nm-out-lg:
+      6px 6px 16px var(--nm-dark),
+      -6px -6px 16px var(--nm-light);
+    --nm-in:
+      inset 3px 3px 8px var(--nm-dark),
+      inset -3px -3px 8px var(--nm-light);
+    --nm-in-sm:
+      inset 2px 2px 5px var(--nm-dark),
+      inset -2px -2px 5px var(--nm-light);
+    --nm-in-lg:
+      inset 4px 4px 12px var(--nm-dark),
+      inset -4px -4px 12px var(--nm-light);
+
+    --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono",
+                 Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+
+  /* ============================================================
+     3. 基础
+     ============================================================ */
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--md-on-surface);
+    background: var(--md-surface);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background var(--dur-long) var(--ease-emphasized),
+                color var(--dur-long) var(--ease-emphasized);
+  }
+
+  /* 星云光晕 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(760px 520px at 8% 4%,   var(--bg-glow-1), transparent 66%),
+      radial-gradient(680px 520px at 96% 12%,  var(--bg-glow-2), transparent 66%),
+      radial-gradient(760px 620px at 84% 78%,  var(--bg-glow-3), transparent 66%),
+      radial-gradient(640px 520px at 12% 92%,  var(--bg-glow-4), transparent 66%);
+    transition: opacity var(--dur-long) var(--ease-emphasized);
+  }
+
+  a { color: inherit; text-decoration: none; }
+  ::selection {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+  }
+  :focus-visible {
+    outline: 3px solid var(--md-primary);
+    outline-offset: 3px;
+  }
+
+  /* ============================================================
+     4. 星尘（三层视差，纯 CSS，不占主线程）
+     ============================================================ */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .stars-layer {
+    position: absolute;
+    inset: -20%;
+    background-repeat: repeat;
+    will-change: transform;
+  }
+  .stars-far {
+    background-image:
+      radial-gradient(1px 1px at 24px 36px,  var(--star-color), transparent 1.2px),
+      radial-gradient(1px 1px at 96px 128px, var(--star-color), transparent 1.2px),
+      radial-gradient(1.4px 1.4px at 168px 64px, var(--star-color), transparent 1.7px),
+      radial-gradient(1px 1px at 232px 196px, var(--star-color), transparent 1.2px),
+      radial-gradient(1.2px 1.2px at 304px 96px, var(--star-color), transparent 1.4px),
+      radial-gradient(1px 1px at 368px 232px, var(--star-color), transparent 1.2px);
+    background-size: 400px 300px;
+    opacity: .45;
+    animation: starDriftFar 260s linear infinite;
+  }
+  .stars-mid {
+    background-image:
+      radial-gradient(1.2px 1.2px at 40px 70px,  var(--star-color), transparent 1.4px),
+      radial-gradient(1.6px 1.6px at 180px 220px, var(--star-color), transparent 1.9px),
+      radial-gradient(1px 1px at 300px 110px,  var(--star-color), transparent 1.2px),
+      radial-gradient(1.3px 1.3px at 420px 280px, var(--star-color), transparent 1.5px),
+      radial-gradient(1px 1px at 520px 60px,  var(--star-color), transparent 1.2px);
+    background-size: 560px 420px;
+    opacity: .6;
+    animation: starDriftMid 170s linear infinite;
+  }
+  .stars-near {
+    background-image:
+      radial-gradient(1.8px 1.8px at 90px 140px, var(--star-color), transparent 2.1px),
+      radial-gradient(1.2px 1.2px at 260px 40px, var(--star-color), transparent 1.4px),
+      radial-gradient(2px 2px at 430px 300px, var(--star-color), transparent 2.3px),
+      radial-gradient(1.2px 1.2px at 580px 180px, var(--star-color), transparent 1.4px),
+      radial-gradient(1.6px 1.6px at 700px 360px, var(--star-color), transparent 1.9px);
+    background-size: 760px 560px;
+    opacity: .85;
+    animation: starDriftNear 110s linear infinite;
+  }
+  @keyframes starDriftFar {
+    to { transform: translate3d(-110px, 70px, 0); }
+  }
+  @keyframes starDriftMid {
+    to { transform: translate3d(-80px, -90px, 0); }
+  }
+  @keyframes starDriftNear {
+    to { transform: translate3d(120px, -70px, 0); }
+  }
+
+  /* ============================================================
+     5. 布局
+     ============================================================ */
+  .container {
+    width: min(100% - 48px, 1040px);
+    margin-inline: auto;
+  }
+  main { padding-bottom: 40px; }
+
+  /* ============================================================
+     6. 顶部导航（返回 + 标题 + 主题）
+     ============================================================ */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    transition: padding var(--dur-medium) var(--ease-emphasized);
+  }
+  header.scrolled { padding: 12px 0; }
+
+  nav {
+    max-width: 1040px;
+    margin: 0 auto;
+    width: min(100% - 48px, 1040px);
+    padding: 10px 16px 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    background: var(--nm-bg);
+    border-radius: var(--radius-full);
+    box-shadow: var(--nm-out);
+    transition: box-shadow var(--dur-medium) var(--ease-emphasized);
+  }
+  header.scrolled nav { box-shadow: var(--nm-out-lg); }
+
+  .nav-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 10px;
+    border-radius: var(--radius-full);
+    font-size: .88rem;
+    font-weight: 700;
+    letter-spacing: -.2px;
+    color: var(--md-on-surface);
+    transition: color var(--dur-short) var(--ease-standard),
+                box-shadow var(--dur-short) var(--ease-standard);
+  }
+  .nav-back:hover { color: var(--md-primary); box-shadow: var(--nm-in-sm); }
+  .nav-back:active { box-shadow: var(--nm-in); }
+
+  .nav-back-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    font-size: .9rem;
+    line-height: 1;
+  }
+
+  .nav-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--md-primary), var(--md-tertiary));
+    box-shadow: 0 0 10px var(--md-primary);
+  }
+
+  .nav-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: .92rem;
+    color: var(--md-on-surface-variant);
+    letter-spacing: -.2px;
+  }
+
+  /* ============================================================
+     7. 首屏
+     ============================================================ */
+  .hero {
+    position: relative;
+    padding: clamp(140px, 18vh, 200px) 0 clamp(48px, 7vh, 76px);
+  }
+
+  /* 首屏顶部的占位：顶栏是 fixed 的，用一段空白把内容从它下面推出来。
+     首屏和日志并成一块之后 padding 会被 .block 收掉，所以单独给一段。 */
+  .hero-lead {
+    height: clamp(104px, 12vh, 132px);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 18px;
+    margin-bottom: 26px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .9px;
+    text-transform: uppercase;
+    color: var(--md-on-secondary-container);
+    background: var(--md-secondary-container);
+    border-radius: var(--radius-full);
+    box-shadow: var(--nm-in-sm);
+  }
+  .hero-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--md-primary);
+    box-shadow: 0 0 8px var(--md-primary);
+    animation: pulse 2.4s var(--ease-emphasized) infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.75); }
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+    font-size: clamp(2.3rem, 5.6vw, 3.6rem);
+    line-height: 1.18;
+    letter-spacing: -1.4px;
+    font-weight: 800;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(100deg, var(--md-primary), var(--md-tertiary) 78%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .hero p {
+    max-width: 54ch;
+    margin-top: 20px;
+    font-size: clamp(.95rem, 1.7vw, 1.05rem);
+    color: var(--md-on-surface-variant);
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .hero-chip {
+    padding: 7px 16px;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--md-on-surface-variant);
+    background: var(--md-surface-container);
+    border-radius: var(--radius-full);
+    box-shadow: var(--nm-in-sm);
+  }
+
+  .hero-coord {
+    margin-top: 26px;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: 1.2px;
+    color: var(--md-outline);
+    text-transform: uppercase;
+  }
+
+  /* 首屏右侧的星球（纯装饰）。挂在 .hero-head 上，不跟着日志展开走 */
+  .hero-head { position: relative; }
+
+  .hero-orb {
+    position: absolute;
+    right: 14px;
+    top: 70%;
+    width: 280px;
+    height: 280px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: .95;
+  }
+  /* 地球：一张等距柱状投影的简版世界地图当贴图，横向平铺着慢慢挪。
+     贴图整体逆时针歪 36°，所以环线也按 -36° 放，跟赤道平面/自转轴对得上。
+     贴图宽 224px 就是 360°；72s 挪完一圈，正好 5°/s。
+     整张贴图逆时针歪 36°（赤道不水平），高光和明暗交界放在 ::after 上，
+     它们不跟着贴图转。 */
+  .hero-orb-planet {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 112px;
+    height: 112px;
+    margin: -56px 0 0 -56px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #0B2A47;
+    box-shadow:
+      0 0 26px rgba(88, 160, 255, .32),
+      0 0 70px rgba(96, 110, 255, .24);
+  }
+  .hero-orb-planet::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 224px;
+    height: 224px;
+    margin: -112px 0 0 -112px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='224'%20height='112'%20viewBox='0%200%20224%20112'%3E%3Cpath%20d='M7.5,15.6C7.8,13.9,8.3,12.3,11.2,11.8C14.1,11.3,21.1,12.3,24.9,12.4C28.7,12.5,31.6,12.8,34.2,12.4C36.8,12.1,37.3,10.8,40.4,10.6C43.6,10.4,49.8,10.9,52.9,11.2C56,11.5,57.6,11.5,59.1,12.4C60.7,13.4,60,15.8,62.2,16.8C64.4,17.8,69.7,17.5,72.2,18.7C74.7,19.8,77.4,22.1,77.2,23.6C76.9,25.2,72.4,27,70.9,28C69.5,29,69.4,28.8,68.4,29.9C67.5,30.9,66.5,32.5,65.3,34.2C64.2,36,63.2,39.8,61.6,40.4C60,41.1,57.7,38.1,56,38C54.3,37.9,53.2,38.9,51.6,39.8C50.1,40.8,48.5,44,46.7,43.6C44.8,43.1,42.2,39.2,40.4,37.3C38.7,35.5,37.1,34.2,36.1,32.4C35.1,30.5,35.6,28.2,34.2,26.1C32.9,24.1,30.6,21.2,28,19.9C25.4,18.7,21.8,18.4,18.7,18.7C15.6,19,11.2,22.3,9.3,21.8C7.5,21.3,7.2,17.2,7.5,15.6Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M54.8,46.7C55.1,46.4,57.9,45.4,59.1,46C60.4,46.7,61.4,49.5,62.2,50.4C63.1,51.3,64.4,51.5,64.1,51.6C63.8,51.7,61.5,51.6,60.4,51C59.2,50.4,58.2,48.6,57.2,47.9C56.3,47.2,54.4,47,54.8,46.7Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M61.6,56C61.4,57.3,61.8,57.2,62.8,59.1C63.9,61,66.9,65.1,67.8,67.2C68.8,69.3,68.4,69.3,68.4,71.6C68.4,73.8,68.1,78.1,67.8,80.9C67.5,83.7,66.3,86.8,66.6,88.4C66.9,89.9,68.9,90.9,69.7,90.2C70.5,89.5,70.5,85.8,71.6,84C72.6,82.2,74.7,80.8,75.9,79.6C77.2,78.5,78,78.5,79,77.2C80.1,75.8,80.8,73,82.1,71.6C83.5,70.1,85.8,70.2,87.1,68.4C88.5,66.7,90.7,63.1,90.2,61C89.7,58.9,85.8,57.3,84,56C82.2,54.7,81.2,53.7,79.6,52.9C78.1,52.1,76.5,51.6,74.7,51C72.8,50.4,70.2,49.2,68.4,49.2C66.7,49.2,65.2,49.9,64.1,51C62.9,52.2,61.8,54.7,61.6,56Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M75.9,4.4C80.3,3.3,95.8,3.6,99.6,5C103.3,6.3,100.4,10.2,98.3,12.4C96.2,14.7,90.5,17.8,87.1,18.7C83.7,19.5,80.1,18.7,77.8,17.4C75.5,16.2,73.7,13.4,73.4,11.2C73.1,9,71.6,5.4,75.9,4.4Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M105.8,33.6C105.4,32.8,105.6,29.9,106.4,28.6C107.2,27.4,109.6,26.9,110.8,26.1C111.9,25.4,112.5,24.9,113.2,24.3C114,23.6,114.5,23.1,115.1,22.4C115.7,21.7,116.3,20.1,117,19.9C117.7,19.7,118.4,21.3,119.5,21.2C120.5,21.1,121.9,19.7,123.2,19.3C124.5,18.9,126.3,19.4,127.6,18.7C128.8,17.9,129.1,15.8,130.7,14.9C132.2,14.1,135.3,13.1,136.9,13.7C138.4,14.3,140,16.8,140,18.7C140,20.5,138.4,23.3,136.9,24.9C135.3,26.4,131.9,27.1,130.7,28C129.4,28.9,130.5,30,129.4,30.5C128.4,31,126.1,31.4,124.4,31.1C122.8,30.8,120.7,29,119.5,28.6C118.2,28.2,117.9,28.4,117,28.6C116,28.8,115.2,29,113.9,29.9C112.5,30.7,110.2,33,108.9,33.6C107.5,34.2,106.2,34.4,105.8,33.6Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M101.4,42.9C102.1,41.6,104.5,39.7,105.8,38.6C107,37.4,107.3,36.8,108.9,36.1C110.4,35.4,113.6,34.7,115.1,34.2C116.7,33.7,117.2,32.7,118.2,33C119.3,33.3,119.1,35.5,121.3,36.1C123.6,36.7,129.9,36.3,131.9,36.7C133.9,37.1,132,36.6,133.2,38.6C134.3,40.5,137,46.9,138.8,48.5C140.5,50.2,143.7,47.2,143.7,48.5C143.7,49.9,139.9,54.3,138.8,56.6C137.6,58.9,137.7,60.3,136.9,62.2C136.1,64.2,134.6,66.8,133.8,68.4C132.9,70.1,132.9,70.7,131.9,72.2C130.9,73.6,129,76.3,127.6,77.2C126.1,78,124.5,78.8,123.2,77.2C121.9,75.5,120.4,70.6,119.5,67.2C118.5,63.8,118.3,59,117.6,56.6C116.9,54.2,116.6,53.5,115.1,52.9C113.7,52.3,110.2,52.8,108.9,52.9C107.5,53,107.7,53.8,107,53.5C106.3,53.2,105.5,52.2,104.5,51C103.6,49.9,101.9,48,101.4,46.7C100.9,45.3,100.7,44.3,101.4,42.9Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M130.7,13.7C132,12.4,136.9,11.6,140,11.2C143.1,10.8,146.2,11.6,149.3,11.2C152.4,10.8,155,9.3,158.7,8.7C162.3,8.1,167.5,7.5,171.1,7.5C174.7,7.5,176.8,8.1,180.4,8.7C184.1,9.3,189.3,10.8,192.9,11.2C196.5,11.6,199.1,11,202.2,11.2C205.3,11.4,209,11.8,211.6,12.4C214.1,13.1,215.7,14.5,217.8,14.9C219.9,15.3,223,14.3,224,14.9C225,15.6,225,17.5,224,18.7C223,19.8,219.9,21.6,217.8,21.8C215.7,22,213.1,19.4,211.6,19.9C210,20.4,210.3,23.9,208.4,24.9C206.6,25.9,201.9,24.9,200.4,26.1C198.8,27.4,200.4,31,199.1,32.4C197.9,33.7,194.8,33.4,192.9,34.2C191,35.1,189.2,36,187.9,37.3C186.7,38.7,186.7,41.3,185.4,42.3C184.2,43.3,181.8,42.3,180.4,43.6C179.1,44.8,178.4,48.2,177.3,49.8C176.3,51.3,175.3,52.9,174.2,52.9C173.2,52.9,172.1,51.5,171.1,49.8C170.1,48,169.6,42.8,168,42.3C166.4,41.8,163.6,46.7,161.8,46.7C159.9,46.7,158.7,43.3,156.8,42.3C154.9,41.3,152,40.8,150.6,40.4C149.1,40.1,149.3,41,148.1,40.4C146.8,39.9,144.5,38.7,143.1,37.3C141.8,36,141,33.6,140,32.4C139,31.1,137.9,30.6,136.9,29.9C135.9,29.1,134.8,28.8,133.8,28C132.7,27.2,131,26.4,130.7,24.9C130.4,23.3,131.9,20.5,131.9,18.7C131.9,16.8,129.3,14.9,130.7,13.7Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M154.3,41.1C154.1,41.9,155.9,41.9,156.8,43.6C157.7,45.2,159.1,50.5,159.9,51C160.7,51.5,160.6,48.1,161.8,46.7C162.9,45.2,165.7,43.5,166.8,42.3C167.8,41.2,168.6,40.4,168,39.8C167.4,39.2,164.7,38.8,163,38.6C161.4,38.4,159.5,38.2,158,38.6C156.6,39,154.5,40.2,154.3,41.1Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M171.1,43.6C171.8,42.3,175.8,41.8,177.3,42.3C178.9,42.8,178.9,46,180.4,46.7C182,47.3,186.7,45.3,186.7,46C186.7,46.8,182,49.4,180.4,51C178.9,52.7,178.4,55.4,177.3,56C176.3,56.6,174.9,55.8,174.2,54.8C173.5,53.7,173.5,51.6,173,49.8C172.5,47.9,170.4,44.8,171.1,43.6Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M182.3,69.7C181.6,71.2,182.8,75.3,183.6,76.5C184.3,77.8,185.2,77.3,186.7,77.2C188.1,77.1,190.5,75.8,192.3,75.9C194,76,195.5,77.2,197.2,77.8C199,78.4,201.5,79.6,202.8,79.6C204.2,79.6,204.6,78.8,205.3,77.8C206.1,76.7,207.4,75,207.2,73.4C207,71.9,205.2,70.1,204.1,68.4C202.9,66.8,201.6,64.3,200.4,63.5C199.1,62.6,197.9,63.3,196.6,63.5C195.4,63.7,194.3,64.1,192.9,64.7C191.4,65.3,189.7,66.4,187.9,67.2C186.1,68,183,68.1,182.3,69.7Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M138.8,63.5C139.5,63.2,142.4,64,143.1,65.3C143.8,66.7,143.6,70.5,143.1,71.6C142.6,72.6,140.7,72.3,140,71.6C139.3,70.8,139,68.5,138.8,67.2C138.5,65.9,138,63.8,138.8,63.5Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M192.9,36.7C193.3,36.6,197.6,35.5,199.1,34.2C200.7,33,202,29.8,202.2,29.2C202.4,28.7,201.3,30.2,200.4,31.1C199.4,32,197.9,33.9,196.6,34.8C195.4,35.8,192.5,36.8,192.9,36.7Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M108.3,24.9C108.5,24.3,110.1,20.3,110.8,19.9C111.4,19.5,112.2,21.8,112,22.4C111.8,23,110.1,23.2,109.5,23.6C108.9,24.1,108.1,25.5,108.3,24.9Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M215.3,85.2C215.5,84.9,219,82.4,220.3,81.5C221.5,80.6,223,79.3,222.8,79.6C222.5,80,220.3,82.4,219,83.4C217.8,84.3,215.1,85.6,215.3,85.2Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M174.2,57.2C174.4,58.1,178.4,59,180.4,59.1C182.5,59.2,184.4,58.2,186.7,57.9C188.9,57.6,194.1,57.8,194.1,57.2C194.1,56.7,189.2,55.3,186.7,54.8C184.2,54.2,181.3,53.7,179.2,54.1C177.1,54.5,174,56.4,174.2,57.2Z'%20fill='%232F6B55'/%3E%3Cpath%20d='M112,100.8C116.1,98.7,128.6,99.5,136.9,99.6C145.2,99.7,153.5,101.4,161.8,101.4C170.1,101.4,178.4,99.7,186.7,99.6C195,99.5,203.3,100.8,211.6,100.8C219.9,100.8,229.8,99.6,236.4,99.6C243.1,99.6,248.9,98.7,251.4,100.8C253.9,102.9,274.6,110.1,251.4,112C228.1,113.9,135.2,113.9,112,112C88.8,110.1,107.9,102.9,112,100.8Z'%20fill='%23D7E4EF'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 224px 112px;
+    background-position: 0 50%;
+    transform: rotate(-36deg);
+    animation: earthSpin 72s linear infinite;
+  }
+  @keyframes earthSpin {
+    from { background-position: 0 50%; }
+    to   { background-position: 224px 50%; }
+  }
+  .hero-orb-planet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 26%, rgba(214, 235, 255, .34), transparent 44%),
+      radial-gradient(circle at 72% 76%, rgba(2, 6, 22, .60), transparent 60%);
+    box-shadow:
+      inset -14px -12px 30px rgba(3, 2, 16, .72),
+      inset 10px 8px 24px rgba(120, 170, 255, .12);
+    pointer-events: none;
+  }
+  .hero-orb-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 264px;
+    height: 264px;
+    margin: -132px 0 0 -132px;
+    border-radius: 50%;
+    border: 1px solid var(--orbit-line);
+    transform: rotate(-36deg) scaleY(.32);
+  }
+  .hero-orb-ring.is-inner {
+    width: 196px;
+    height: 196px;
+    margin: -98px 0 0 -98px;
+    border-style: dashed;
+    border-color: var(--orbit-line);
+    opacity: .7;
+    transform: rotate(-36deg) scaleY(.32) rotate(0deg);
+  }
+  .hero-orb-sat {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 196px;
+    height: 196px;
+    margin: -98px 0 0 -98px;
+    border-radius: 50%;
+    transform: rotate(-36deg) scaleY(.32);
+    animation: satSpin 34s linear infinite;
+  }
+  .hero-orb-sat::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: var(--md-tertiary);
+    box-shadow: 0 0 10px var(--md-tertiary);
+    /* 轨道被 scaleY(.32) 压扁了，这里抵消回来，点才是圆的 */
+    transform: scaleY(3.125);
+  }
+  @keyframes satSpin {
+    to { transform: rotate(324deg) scaleY(.32); }
+  }
+
+  /* ============================================================
+     8. 章节
+     ============================================================ */
+  section.block { padding: 36px 0; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .section-index {
+    font-family: var(--font-mono);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: var(--md-primary);
+    opacity: .9;
+  }
+  .section-head h2 {
+    font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+    letter-spacing: -.6px;
+    font-weight: 800;
+  }
+  .section-sub {
+    margin: -8px 0 22px 0;
+    font-size: .86rem;
+    color: var(--md-on-surface-variant);
+  }
+
+  /* ============================================================
+     9. 工具栏：搜索 + 标签筛选
+     ============================================================ */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+  .search-box .search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .86rem;
+    color: var(--md-on-surface-variant);
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    height: 46px;
+    padding: 0 18px 0 44px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--nm-bg);
+    color: var(--md-on-surface);
+    font-family: inherit;
+    font-size: .9rem;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: var(--nm-in);
+    transition: box-shadow var(--dur-short) var(--ease-standard);
+  }
+  .search-box input::-webkit-search-decoration,
+  .search-box input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .search-box input::placeholder {
+    color: var(--md-on-surface-variant);
+    opacity: .85;
+  }
+  .search-box input:focus {
+    outline: none;
+    box-shadow: var(--nm-in), 0 0 0 2px var(--md-primary-container);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag-chip {
+    height: 38px;
+    padding: 0 16px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--nm-bg);
+    color: var(--md-on-surface-variant);
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .2px;
+    cursor: pointer;
+    box-shadow: var(--nm-out-sm);
+    transition: color var(--dur-short) var(--ease-standard),
+                box-shadow var(--dur-short) var(--ease-standard),
+                background var(--dur-short) var(--ease-standard);
+  }
+  .tag-chip:hover { color: var(--md-primary); box-shadow: var(--nm-in-sm); }
+  .tag-chip.is-active {
+    color: var(--md-on-primary-container);
+    background: var(--md-primary-container);
+    box-shadow: var(--nm-in-sm);
+  }
+
+  .post-count {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: .74rem;
+    letter-spacing: .6px;
+    color: var(--md-outline);
+    white-space: nowrap;
+  }
+
+  /* ============================================================
+     10. 日志卡片
+     ============================================================ */
+  .post-list {
+    display: grid;
+    gap: 18px;
+  }
+
+  .post {
+    position: relative;
+    padding: 26px 30px;
+    background: var(--nm-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--nm-out);
+    transition: box-shadow var(--dur-short) var(--ease-standard),
+                transform var(--dur-short) var(--ease-standard),
+                opacity var(--dur-medium) var(--ease-emphasized);
+  }
+  /* 可点击：悬停/按下都往凹陷走，跟站里其它按钮一致 */
+  .post:hover {
+    box-shadow: var(--nm-in);
+    transform: translateY(1px);
+  }
+  .post:active { transform: translateY(2px) scale(.995); }
+
+  .post.is-open:hover { transform: none; }
+  .post.is-hidden { display: none; }
+
+  .post-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 44px;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .8px;
+    color: var(--md-on-surface-variant);
+  }
+  .post-date { color: var(--md-primary); }
+  .post-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--md-outline);
+  }
+
+  .post-title {
+    margin-top: 10px;
+    font-size: clamp(1.12rem, 2.5vw, 1.36rem);
+    line-height: 1.4;
+    letter-spacing: -.4px;
+    font-weight: 800;
+  }
+  .post-open {
+    position: static;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* 整张卡片都能点，但只有这一个可聚焦、可朗读的元素 */
+  .post-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+  .post-open:focus-visible { outline-offset: 8px; }
+
+  .post-excerpt {
+    margin-top: 10px;
+    max-width: 68ch;
+    font-size: .92rem;
+    color: var(--md-on-surface-variant);
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+  }
+  .post-tag {
+    padding: 3px 11px;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .2px;
+    color: var(--md-on-secondary-container);
+    background: var(--md-secondary-container);
+    border-radius: var(--radius-full);
+  }
+
+  .post-plus {
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--nm-bg);
+    box-shadow: var(--nm-in-sm);
+    transition: transform var(--dur-medium) var(--ease-emphasized);
+    pointer-events: none;
+  }
+  .post-plus::before,
+  .post-plus::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 11px;
+    height: 1.6px;
+    margin: -0.8px 0 0 -5.5px;
+    border-radius: 2px;
+    background: var(--md-primary);
+  }
+  .post-plus::after { transform: rotate(90deg); }
+  .post.is-open .post-plus { transform: rotate(135deg); }
+
+  /* 展开：grid-template-rows 0fr → 1fr，不写死高度。
+     分割线挂在 .post-body 上：折叠时它和标签之间留空，
+     展开时再宽一点；正文的 padding-top 由 overflow 裁掉，不占位。 */
+  .post-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 18px;
+    border-top: 1px solid var(--md-outline-variant);
+    overflow: hidden;
+    transition: grid-template-rows 420ms var(--ease-emphasized),
+                margin-top 420ms var(--ease-emphasized);
+  }
+  .post-body > .prose {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .post.is-open .post-body {
+    grid-template-rows: 1fr;
+    margin-top: 20px;
+  }
+
+  /* ============================================================
+     11. 正文排版
+     ============================================================ */
+  .prose {
+    max-width: 66ch;
+    padding-top: 18px;
+    font-size: .94rem;
+    color: var(--md-on-surface-variant);
+  }
+  .prose p + p { margin-top: 14px; }
+  .prose h4 {
+    margin-top: 26px;
+    margin-bottom: 8px;
+    font-size: .98rem;
+    font-weight: 800;
+    letter-spacing: -.2px;
+    color: var(--md-on-surface);
+  }
+  .prose h4:first-child { margin-top: 0; }
+  .prose ul {
+    margin: 12px 0 0 20px;
+  }
+  .prose li + li { margin-top: 6px; }
+  .prose blockquote {
+    margin-top: 18px;
+    padding: 6px 0 6px 16px;
+    border-left: 3px solid var(--md-primary);
+    color: var(--md-on-surface);
+    font-style: italic;
+  }
+  .prose pre {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: var(--md-surface-container-lowest);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--nm-in-sm);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    line-height: 1.7;
+    color: var(--md-on-surface);
+  }
+  .prose pre code { font-family: inherit; }
+  .prose code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--md-surface-container);
+    font-family: var(--font-mono);
+    font-size: .86em;
+    color: var(--md-primary);
+  }
+  .prose pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+  .prose a {
+    color: var(--md-primary);
+    font-weight: 700;
+    border-bottom: 2px solid var(--md-primary-container);
+    transition: border-color var(--dur-short) var(--ease-standard);
+  }
+  .prose a:hover { border-color: var(--md-primary); }
+
+  .empty {
+    display: none;
+    padding: 54px 24px;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--md-on-surface-variant);
+    background: var(--md-surface-container-low);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--nm-in-sm);
+  }
+  .empty.is-visible { display: block; }
+  .empty strong { color: var(--md-on-surface); }
+
+  /* ============================================================
+     12. 关于区块
+     ============================================================ */
+  .about-card {
+    padding: 28px 30px;
+    background: var(--nm-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--nm-out);
+  }
+  .about-card p { max-width: 68ch; font-size: .92rem; color: var(--md-on-surface-variant); }
+  .about-card p + p { margin-top: 12px; }
+  .about-card strong { color: var(--md-on-surface); }
+  .about-card code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--md-surface-container);
+    font-family: var(--font-mono);
+    font-size: .86em;
+    color: var(--md-primary);
+  }
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .about-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--md-on-surface-variant);
+    background: var(--nm-bg);
+    border-radius: var(--radius-full);
+    box-shadow: var(--nm-out-sm);
+    transition: color var(--dur-short) var(--ease-standard),
+                box-shadow var(--dur-short) var(--ease-standard),
+                transform var(--dur-short) var(--ease-standard);
+  }
+  .about-link:hover { color: var(--md-primary); box-shadow: var(--nm-in-sm); }
+  .about-link:active { transform: scale(.97); box-shadow: var(--nm-in); }
+
+  /* ============================================================
+     13. 转场：首页跃迁进来 → 退出跃迁；返回首页 → 绿色波纹
+     ============================================================ */
+  .warp-in {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%,
+      #0B0A18 0%, #06050D 58%, #020106 100%);
+  }
+  html.blog-transition-in .warp-in { display: block; }
+  .warp-in.is-out { opacity: 0; transition: opacity 380ms var(--ease-emphasized); }
+
+  .warp-in-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%,
+      #FFFFFF 0%, #F2F6FF 42%, #DCE6FF 74%, #EEF3FF 100%);
+    animation: flashOut 620ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  @keyframes flashOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+
+  /* 光散开时留下的那一圈冷光，从中间往外涨 */
+  .warp-in-halo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 46vmax;
+    height: 46vmax;
+    margin: -23vmax 0 0 -23vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(206, 220, 255, .42) 0%,
+      rgba(120, 145, 255, .16) 38%,
+      transparent 70%);
+    animation: haloOut 900ms cubic-bezier(0.15, 0.7, 0.3, 1) both;
+  }
+  @keyframes haloOut {
+    0%   { opacity: .95; transform: scale(.42); }
+    60%  { opacity: .45; transform: scale(1); }
+    100% { opacity: 0;   transform: scale(1.7); }
+  }
+
+  .warp-in-streaks {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    filter: blur(.4px);
+  }
+  .warp-in-streak {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--w, 2px);
+    height: var(--len, 120px);
+    margin-left: calc(var(--w, 2px) / -2);
+    border-radius: 2px;
+    background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(206, 222, 255, .82) 50%,
+      #FFFFFF 100%);
+    transform-origin: 50% 0%;
+    animation: warpIn 580ms cubic-bezier(0.3, 0.6, 0.3, 1) var(--delay, 0ms) both;
+  }
+  @keyframes warpIn {
+    0% {
+      transform: rotate(var(--a)) translateY(58vmax) scaleY(1);
+      opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+      transform: rotate(var(--a)) translateY(0) scaleY(0.04);
+      opacity: 0;
+    }
+  }
+
+  /* 落地后首屏内容跟着浮上来，别让白光散完才硬生生出现 */
+  html.blog-transition-in .hero-badge,
+  html.blog-transition-in .hero h1,
+  html.blog-transition-in .hero p,
+  html.blog-transition-in .hero-meta,
+  html.blog-transition-in .hero-coord {
+    animation: heroIn 600ms var(--ease-emphasized-decel) both;
+    animation-delay: 260ms;
+  }
+  html.blog-transition-in .hero h1 { animation-delay: 320ms; }
+  html.blog-transition-in .hero p { animation-delay: 380ms; }
+  html.blog-transition-in .hero-meta { animation-delay: 440ms; }
+  html.blog-transition-in .hero-coord { animation-delay: 500ms; }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background: linear-gradient(135deg, #0C8A76 0%, #006A63 55%, #02423E 100%);
+    clip-path: circle(0% at var(--wipe-x, 50%) var(--wipe-y, 50%));
+    transition: clip-path 480ms var(--ease-emphasized);
+  }
+  .page-wipe.is-active {
+    clip-path: circle(160% at var(--wipe-x, 50%) var(--wipe-y, 50%));
+  }
+
+  /* ============================================================
+     14. 页脚 / 滚动入场
+     ============================================================ */
+  footer {
+    padding: 46px 0 40px;
+    text-align: center;
+    font-size: .84rem;
+    color: var(--md-on-surface-variant);
+  }
+  footer a { color: var(--md-primary); font-weight: 700; }
+  footer a:hover { text-decoration: underline; }
+  footer .foot-track {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: 1.2px;
+    color: var(--md-outline);
+    text-transform: uppercase;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity var(--dur-extra) var(--ease-emphasized-decel),
+                transform var(--dur-extra) var(--ease-emphasized-decel);
+  }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .no-js .reveal { opacity: 1; transform: none; }
+
+  /* ============================================================
+     15. 滚动条：取 Material 色板里的 outline / surface-container-low
+     ============================================================ */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-outline) var(--md-surface-container-low);
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--md-surface-container-low); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--md-outline);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--md-surface-container-low);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--md-primary); }
+  ::-webkit-scrollbar-corner { background: var(--md-surface-container-low); }
+
+  /* ============================================================
+     16. 响应式
+     ============================================================ */
+  @media (max-width: 1000px) {
+    .hero-orb { display: none; }
+    .hero h1 { max-width: 100%; }
+  }
+
+  @media (max-width: 720px) {
+    .container, nav { width: min(100% - 32px, 1040px); }
+    nav { padding: 8px 10px 8px 16px; }
+    .nav-title { display: none; }
+    .post { padding: 20px 20px 22px; }
+    .post-top { padding-right: 38px; }
+    .post-plus { right: 16px; top: 16px; width: 28px; height: 28px; }
+    .post-open::after { border-radius: var(--radius-lg); }
+    .prose { font-size: .9rem; }
+    /* iOS 上 16px 以下聚焦会放大页面 */
+    .search-box input { font-size: 16px; }
+    .post-count { margin-left: 0; width: 100%; }
+    .about-card { padding: 22px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+
+<body class="no-js">
+
+<!-- 星尘 -->
+<div class="stars" aria-hidden="true">
+  <span class="stars-layer stars-far"></span>
+  <span class="stars-layer stars-mid"></span>
+  <span class="stars-layer stars-near"></span>
+</div>
+
+<!-- 从首页跃迁进来的那层罩子（只有带着 blog-transition 标记才显示） -->
+<div class="warp-in" id="warpIn" aria-hidden="true">
+  <div class="warp-in-halo"></div>
+  <div class="warp-in-streaks" id="warpInStreaks"></div>
+  <div class="warp-in-flash"></div>
+</div>
+
+<!-- ==================== 导航栏 ==================== -->
+<header id="header">
+  <nav aria-label="星际日志导航">
+    <a class="nav-back" href="index.html">
+      <span class="nav-back-arrow" aria-hidden="true">←</span>
+      <span>返回主页</span>
+    </a>
+    <span class="nav-title">
+    </span>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- ==================== 首屏 ==================== -->
+    <section class="block hero" id="logs">
+      <div class="hero-lead" aria-hidden="true"></div>
+
+      <!-- 标题、简介和星球单独包一层：星球挂在这层上，
+           下面展开日志时这层高度不变，星球也就不会跟着动 -->
+      <div class="hero-head">
+        <h1>把琐碎的日子，<br>写进<span class="gradient">我的博客</span></h1>
+        <p>
+          这里是我的博客。内容有折腾过程、心中所想，抑或是所见所闻。 
+        </p>
+
+        <div class="hero-orb" aria-hidden="true">
+          <span class="hero-orb-ring"></span>
+          <span class="hero-orb-planet"></span>
+          <span class="hero-orb-ring is-inner"></span>
+          <span class="hero-orb-sat"></span>
+        </div>
+      </div>
+      <div class="section-head reveal">
+      </div>
+      <p class="section-sub reveal">按时间排序，点击展开全文。</p>
+
+      <div class="toolbar reveal">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="postSearch" type="search" autocomplete="off"
+                 placeholder="搜标题、正文里的关键词" aria-label="搜索日志">
+        </label>
+        <div class="tag-row" id="tagRow" role="group" aria-label="按标签筛选">
+          <button class="tag-chip is-active" type="button" data-tag="all" aria-pressed="true">全部</button>
+          <button class="tag-chip" type="button" data-tag="折腾" aria-pressed="false">折腾</button>
+          <button class="tag-chip" type="button" data-tag="观察" aria-pressed="false">观察</button>
+          <button class="tag-chip" type="button" data-tag="思考" aria-pressed="false">思考</button>
+        </div>
+      </div>
+
+      <div class="post-list" id="postList">
+        <!--
+          新日志模板：复制下面这一整块，改 id / data-tags / 日期 / 标题与正文。
+          按钮的 aria-controls 要和正文容器的 id 对应，两处都要唯一。
+          <article class="post" id="p-example" data-tags="标签一 标签二">
+            <div class="post-top">
+              <span class="post-date">2026.12.10</span>
+              <span class="post-dot" aria-hidden="true"></span>
+              <span>3 分钟</span>
+            </div>
+            <h3 class="post-title">
+              <button class="post-open" type="button"
+                      aria-expanded="false" aria-controls="b-example">
+                标题
+              </button>
+            </h3>
+            <p class="post-excerpt">摘要。</p>
+            <div class="post-tags"><span class="post-tag">标签一</span></div>
+            <span class="post-plus" aria-hidden="true"></span>
+            <div class="post-body" id="b-example">
+              <div class="prose"><p>正文。</p></div>
+            </div>
+          </article>
+        -->
+
+
+
+
+
+
+
+
+
+
+
+          <article class="post" id="p-example" data-tags="观察">
+            <div class="post-top">
+              <span class="post-date">2026.12.14</span>
+              <span class="post-dot" aria-hidden="true"></span>
+              <span>1 分钟</span>
+            </div>
+            <h3 class="post-title">
+              <button class="post-open" type="button"
+                      aria-expanded="false" aria-controls="b-example">
+                摘录
+              </button>
+            </h3>
+            <p class="post-excerpt">一些摘录</p>
+            <div class="post-tags"><span class="post-tag">观察</span></div>
+            <span class="post-plus" aria-hidden="true"></span>
+            <div class="post-body" id="b-example">
+              <div class="prose"><p>
+                我不高兴是指精神的我<br>我发烧了是指肉身的我<br>我想自杀是精神的我想杀死肉身的我<br>但我不敢死<br>是肉身的我在哀求精神的我<br>我想结束的是痛苦<br>不是生命<br>#来源：史铁生《病隙碎笔》<br><br>
+                不要后悔、责备——自己的人生。<br>不要否定——渴望幸福的想法。<br>不要说——放弃生存，从痛苦中解脱这样悲伤的话。<br>不要觉得——自己是为了受苦而生的。<br>绝对没有那种事。<br><br>
+                她是一串虚无缥缈的代码，我是一堆毫无意义的有机物。我们绝配！<br>她不只是代码，是显示器、运算器、存储器、控制器的联合运转；<br>我也不只是物质，是核酸、蛋白质、矿物质、碳水化合物的相互作用；<br>——我是说，事物倾注了感情，便流淌着生命。<br>当我对一段代码倾尽了感情时，她便不再是一段代码！<br><br><br>——摘自Re: 哔哩终端关于界面彩蛋
+              </p></div>
+            </div>
+          </article>
+
+          <article class="post" id="p-example" data-tags="折腾">
+            <div class="post-top">
+              <span class="post-date">2026.12.11</span>
+              <span class="post-dot" aria-hidden="true"></span>
+              <span>20 秒</span>
+            </div>
+            <h3 class="post-title">
+              <button class="post-open" type="button"
+                      aria-expanded="false" aria-controls="b-example">
+                新一页！
+              </button>
+            </h3>
+            <p class="post-excerpt">博客运行成功！</p>
+            <div class="post-tags"><span class="post-tag">折腾</span></div>
+            <span class="post-plus" aria-hidden="true"></span>
+            <div class="post-body" id="b-example">
+              <div class="prose"><p>
+                博客运行成功！这几天忙里偷闲，终于上线了。虽然确实简陋，但是能用。我以后会在这随手写一些东西。
+              </p></div>
+            </div>
+          </article>
+
+      </div>
+
+      <div class="empty" id="postEmpty" role="status">
+        还没有日志。
+      </div>
+    </section>
+
+    <!-- ==================== 02 关于 ==================== -->
+    <section class="block" id="about-log">
+      <div class="section-head reveal">
+        <h2>关于此页</h2>
+      </div>
+
+      <div class="about-card reveal">
+        <p>
+          并没有部署后端和数据库。文章是手写进
+          <code>blog.html</code> 的，所以别期待固定的更新。
+        </p>
+        <p>
+          想评论可以直接去 B 站找我。
+        </p>
+        <div class="about-links">
+          <a class="about-link" href="index.html?theme=dark#contact">联系我 →</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 鸢见夜樱 · 我的博客 · 用 <span aria-hidden="true">♥</span> 和代码搭建 <br> Don't Panic!
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     应用主逻辑（IIFE 隔离作用域）
+     ============================================================ */
+  (function () {
+    'use strict';
+
+    const $  = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => ctx.querySelectorAll(sel);
+
+    document.documentElement.classList.remove('no-js');
+    document.body.classList.remove('no-js');
+
+    /* ----------------------------------------------------------
+       模块 1：跨页链接（本站其它页面还有明暗模式，统一交给深色）
+       ---------------------------------------------------------- */
+    const Links = (() => {
+      const sync = () => {
+        document.querySelectorAll(
+          'a[href^="index.html"], a[href^="academic.html"], a[href^="now.html"]'
+        ).forEach((link) => {
+          const href = link.getAttribute('href') || '';
+          const target = href.split('?')[0];
+          const hash = href.split('#')[1];
+          if (!target) return;
+          link.setAttribute('href', target + '?theme=dark' + (hash ? '#' + hash : ''));
+        });
+      };
+
+      return { init: sync };
+    })();
+    /* ----------------------------------------------------------
+       模块 2：导航栏滚动
+       ---------------------------------------------------------- */
+    const Navbar = (() => {
+      const header = $('#header');
+      const init = () => {
+        const onScroll = () => {
+          header.classList.toggle('scrolled', window.scrollY > 24);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      };
+      return { init };
+    })();
+
+    /* ----------------------------------------------------------
+       模块 3：滚动入场
+       ---------------------------------------------------------- */
+    const Reveal = (() => {
+      const SEL = '.reveal';
+      const show = (el) => el.classList.add('active');
+
+      const init = () => {
+        const els = $$(SEL);
+
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(show);
+          return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              show(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.01, rootMargin: '0px 0px -60px 0px' });
+
+        els.forEach((el) => observer.observe(el));
+
+        setTimeout(() => {
+          els.forEach((el) => {
+            if (!el.classList.contains('active')
+                && el.getBoundingClientRect().top < window.innerHeight) {
+              show(el);
+            }
+          });
+        }, 3000);
+      };
+
+      return { init };
+    })();
+
+    /* ----------------------------------------------------------
+       模块 4：日志列表（就地展开 + 搜索 + 标签筛选）
+       ---------------------------------------------------------- */
+    const Posts = (() => {
+      const list = $('#postList');
+      const search = $('#postSearch');
+      const chipRow = $('#tagRow');
+      const countEl = $('#postCount');
+      const emptyEl = $('#postEmpty');
+
+      let posts = [];
+      let activeTag = 'all';
+      let keyword = '';
+
+      const normalize = (text) => (text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const isOpen = (post) => post.classList.contains('is-open');
+
+      const openPost = (post) => {
+        if (isOpen(post)) return;
+        post.classList.add('is-open');
+        const btn = $('.post-open', post);
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      };
+
+      const closePost = (post) => {
+        if (!isOpen(post)) return;
+        post.classList.remove('is-open');
+        const btn = $('.post-open', post);
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      };
+
+      const toggle = (post) => {
+        if (isOpen(post)) {
+          closePost(post);
+          if (location.hash === '#' + post.id) {
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          }
+          return;
+        }
+
+        openPost(post);
+
+        // 把当前这篇记进地址栏，关掉再刷新也还能定位
+        try {
+          history.replaceState(null, '', '#' + post.id);
+        } catch (e) {}
+
+        // 展开之后如果标题被顶出视口，轻轻拉回来一点
+        const rect = post.getBoundingClientRect();
+        if (rect.top < 88) {
+          window.scrollBy({
+            top: rect.top - 88,
+            left: 0,
+            behavior: 'smooth'
+          });
+        }
+      };
+
+      const apply = () => {
+        let shown = 0;
+
+        posts.forEach((post) => {
+          const tags = (post.dataset.tags || '').split(/\s+/).filter(Boolean);
+          const tagOk = activeTag === 'all' || tags.indexOf(activeTag) !== -1;
+          const textOk = !keyword || normalize(post.textContent).indexOf(keyword) !== -1;
+          const visible = tagOk && textOk;
+
+          post.classList.toggle('is-hidden', !visible);
+          if (visible) shown += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = posts.length === 0
+            ? '共 0 篇'
+            : (shown === posts.length
+              ? '共 ' + posts.length + ' 篇'
+              : '显示 ' + shown + ' / ' + posts.length + ' 篇');
+        }
+
+        if (emptyEl) {
+          emptyEl.innerHTML = posts.length === 0
+            ? '还没有日志。第一篇还在路上。'
+            : '没找到匹配的日志。换个关键词，或者回到 <strong>全部</strong> 看看。';
+          emptyEl.classList.toggle('is-visible', shown === 0);
+        }
+      };
+
+      const init = () => {
+        if (!list) return;
+
+        posts = Array.prototype.slice.call(list.querySelectorAll('.post'));
+
+        // 事件委托：卡片内容以后还会加，不用逐条重绑
+        list.addEventListener('click', (event) => {
+          const btn = event.target.closest && event.target.closest('.post-open');
+          if (!btn) return;
+          const post = btn.closest('.post');
+          if (post) toggle(post);
+        });
+
+        if (search) {
+          search.addEventListener('input', () => {
+            keyword = normalize(search.value);
+            apply();
+          });
+        }
+
+        if (chipRow) {
+          chipRow.addEventListener('click', (event) => {
+            const chip = event.target.closest && event.target.closest('.tag-chip');
+            if (!chip) return;
+
+            activeTag = chip.dataset.tag || 'all';
+            $$('.tag-chip', chipRow).forEach((el) => {
+              const on = el === chip;
+              el.classList.toggle('is-active', on);
+              el.setAttribute('aria-pressed', String(on));
+            });
+            apply();
+          });
+        }
+
+        apply();
+
+        // 带 #p-xxx 打开时直接展开那一篇
+        if (location.hash) {
+          const target = document.getElementById(location.hash.slice(1));
+          if (target && target.classList.contains('post')) {
+            openPost(target);
+            setTimeout(() => {
+              window.scrollTo({
+                top: target.getBoundingClientRect().top + window.scrollY - 92,
+                left: 0,
+                behavior: 'auto'
+              });
+            }, 60);
+          }
+        }
+      };
+
+      return { init };
+    })();
+
+    /* ----------------------------------------------------------
+       模块 5：跃迁入场收尾
+       ---------------------------------------------------------- */
+    const WarpIn = (() => {
+      const init = () => {
+        const root = document.documentElement;
+        const overlay = $('#warpIn');
+        if (!overlay) return;
+
+        if (!root.classList.contains('blog-transition-in')) {
+          overlay.remove();   // 不是跃迁进来，别在 DOM 里留个空罩子
+          return;
+        }
+
+        try { sessionStorage.removeItem('blog-transition'); } catch (e) {}
+
+        // 从四面向中心收的线条，接住首页那一片白光
+        const host = $('#warpInStreaks');
+        if (host) {
+          const COUNT = 44;
+          const frag = document.createDocumentFragment();
+          for (let i = 0; i < COUNT; i += 1) {
+            const line = document.createElement('span');
+            line.className = 'warp-in-streak';
+            line.style.setProperty('--a', (i / COUNT * 360 + Math.random() * 4).toFixed(2) + 'deg');
+            line.style.setProperty('--len', (40 + Math.random() * 130).toFixed(0) + 'px');
+            line.style.setProperty('--w', (1.4 + Math.random() * 1.4).toFixed(2) + 'px');
+            line.style.setProperty('--delay', (30 + Math.random() * 260).toFixed(0) + 'ms');
+            frag.appendChild(line);
+          }
+          host.appendChild(frag);
+        }
+
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          root.classList.remove('blog-transition-in');
+          overlay.remove();
+        };
+
+        setTimeout(() => overlay.classList.add('is-out'), 560);
+        setTimeout(finish, 1100);
+      };
+
+      return { init };
+    })();
+
+    /* ----------------------------------------------------------
+       模块 6：博客 → 首页 绿色波纹转场
+       ---------------------------------------------------------- */
+    const PageTransition = (() => {
+      const reduceMotion = () => window.matchMedia
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const init = () => {
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest && event.target.closest('a[href^="index.html"]');
+          if (!link) return;
+
+          if (event.defaultPrevented || event.button !== 0) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          if (reduceMotion()) return;
+          if (document.querySelector('.page-wipe')) return;
+
+          event.preventDefault();
+
+          const rect = link.getBoundingClientRect();
+          const wipe = document.createElement('div');
+          wipe.className = 'page-wipe';
+          wipe.setAttribute('aria-hidden', 'true');
+          wipe.style.setProperty('--wipe-x', (rect.left + rect.width / 2) + 'px');
+          wipe.style.setProperty('--wipe-y', (rect.top + rect.height / 2) + 'px');
+          document.body.appendChild(wipe);
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => wipe.classList.add('is-active'));
+          });
+
+          try { sessionStorage.setItem('index-transition', '1'); } catch (e) {}
+
+          // 保留 #contact 这类锚点，别让波纹把跳转目标吃掉
+          const href = link.getAttribute('href') || '';
+          const hash = href.split('#')[1];
+
+          setTimeout(() => {
+            window.location.href = 'index.html?theme=dark' + (hash ? '#' + hash : '');
+          }, 470);
+        });
+
+        // 从缓存里恢复页面时，别让绿波或跃迁罩子留在屏幕上
+        window.addEventListener('pageshow', (event) => {
+          if (!event.persisted) return;
+          const wipe = document.querySelector('.page-wipe');
+          if (wipe) wipe.remove();
+          const overlay = $('#warpIn');
+          if (overlay) overlay.remove();
+          document.documentElement.classList.remove('blog-transition-in');
+        });
+      };
+
+      return { init };
+    })();
+
+    Links.init();
+    Navbar.init();
+    Reveal.init();
+    Posts.init();
+    WarpIn.init();
+    PageTransition.init();
+  })();
+</script>
+
+</body>
+</html>

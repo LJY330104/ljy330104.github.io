@@ -14,7 +14,7 @@
       不版本号 +1 的话，老访客会一直看着旧缓存。
    ============================================================ */
 
-const CACHE_VERSION = 'v3.2.11';
+const CACHE_VERSION = 'v3.3.0';
 const CACHE_PREFIX = 'yyy-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -25,6 +25,7 @@ const PRECACHE = [
   './index.html',
   './academic.html',
   './now.html',
+  './blog.html',
   './manifest.json',
   './websrc/favicon-32.png',
   './websrc/favicon.ico',
@@ -81,7 +82,10 @@ self.addEventListener('fetch', (event) => {
         if (fresh && fresh.ok) cache.put('./index.html', fresh.clone());
         return fresh;
       } catch (e) {
-        const cached = (await cache.match('./index.html')) || (await cache.match('./'));
+        // 离线时先按当前页面找缓存（忽略 ?theme= 之类），再退回首页
+        const cached = (await cache.match(request, { ignoreSearch: true }))
+          || (await cache.match('./index.html'))
+          || (await cache.match('./'));
         return cached || new Response('离线，且没有可用缓存。', {
           status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }

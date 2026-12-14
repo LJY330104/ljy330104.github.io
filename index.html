@@ -499,6 +499,86 @@
     background: linear-gradient(135deg, #2E7DB8 0%, #0F4C81 55%, #06283F 100%);
   }
 
+  /* ============================================================
+     5.6 博客入口的跃迁
+     ------------------------------------------------------------
+     星星用 canvas 画：带 z 轴透视，越近越亮越长；速度前段慢慢飘，
+     后段猛地拉高，最后一片白光盖住跳转，接《星球大战》那种「一下」。
+     ============================================================ */
+  .warp {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    background: radial-gradient(circle at 50% 50%,
+      #0B0A1A 0%, #06050F 58%, #020106 100%);
+    transition: opacity 260ms var(--ease-standard),
+                visibility 260ms var(--ease-standard);
+  }
+  .warp.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .warp-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 中心那团冷光，速度越快越亮 */
+  .warp-halo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 60vmax;
+    height: 60vmax;
+    margin: -30vmax 0 0 -30vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(196, 214, 255, .55) 0%,
+      rgba(126, 148, 255, .20) 32%,
+      rgba(64, 74, 168, .08) 56%,
+      transparent 72%);
+    opacity: 0;
+    transform: scale(.35);
+  }
+  .warp.is-active .warp-halo {
+    animation: warpHalo 1250ms cubic-bezier(.6, 0, .9, .2) both;
+  }
+  @keyframes warpHalo {
+    0%   { opacity: 0;   transform: scale(.30); }
+    45%  { opacity: .50; transform: scale(.70); }
+    80%  { opacity: .88; transform: scale(1.05); }
+    100% { opacity: 1;   transform: scale(1.30); }
+  }
+
+  /* 收尾的白光：跳转就藏在它后面 */
+  .warp-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%,
+      #FFFFFF 0%,
+      #EEF3FF 30%,
+      rgba(190, 208, 255, .80) 62%,
+      rgba(120, 140, 220, .35) 82%,
+      transparent 100%);
+    opacity: 0;
+  }
+  .warp.is-active .warp-flash {
+    animation: warpFlash 1250ms linear both;
+  }
+  @keyframes warpFlash {
+    0%, 48% { opacity: 0; }
+    78%     { opacity: .72; }
+    100%    { opacity: 1; }
+  }
+
   /* 明暗切换：新主题底色从按钮位置圆形扩散（不支持 View Transitions 时的回退） */
   .theme-wipe {
     position: fixed;
@@ -651,6 +731,40 @@
   .theme-toggle:active {
     transform: scale(0.94);
     box-shadow: var(--nm-in-sm);
+  }
+
+  /* 【可点击】博客入口：贴在主题按钮左边的胶囊（点它会先转深色再跃迁） */
+  .blog-entry {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-full);
+    background: var(--nm-bg);
+    color: var(--md-on-surface);
+    font-size: .86rem;
+    font-weight: 700;
+    letter-spacing: .2px;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: var(--nm-out-sm);
+    transition: color var(--dur-short) var(--ease-standard),
+                box-shadow var(--dur-short) var(--ease-standard),
+                transform var(--dur-short) var(--ease-standard);
+  }
+  .blog-entry:hover {
+    color: var(--md-primary);
+    box-shadow: var(--nm-in-sm);
+  }
+  .blog-entry:active {
+    transform: scale(0.96);
+    box-shadow: var(--nm-in-sm);
+  }
+  .blog-entry-star {
+    font-size: .92rem;
+    line-height: 1;
+    color: var(--md-tertiary);
   }
 
   /* ============================================================
@@ -1677,9 +1791,17 @@
     }
     .logo-dot { width: 9px; height: 9px; }
     /* display:contents 让按钮和链接列表直接参与 nav 的 flex 排版：
-       第一行「logo ←→ 主题按钮」，第二行「可横向滑动的导航条」 */
+       第一行「logo ←→ 博客入口 + 主题按钮」，第二行「可横向滑动的导航条」 */
     .nav-right {
       display: contents;
+    }
+    /* 博客入口跟主题按钮同一行，排在它左边 */
+    .blog-entry {
+      order: 2;
+      height: 38px;
+      padding: 0 14px;
+      gap: 6px;
+      font-size: .78rem;
     }
     .theme-toggle {
       order: 2;
@@ -1946,6 +2068,25 @@
     }
   }
 
+  /* 多了博客入口之后，平板宽度的一条导航会挤，先把各自收窄一点 */
+  @media (max-width: 1100px) and (min-width: 769px) {
+    nav { padding: 9px 16px; }
+    .nav-links a {
+      padding: 8px 10px;
+      font-size: .8rem;
+    }
+    .nav-right { gap: 8px; }
+    .blog-entry {
+      height: 40px;
+      padding: 0 14px;
+      font-size: .8rem;
+    }
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
   @media (max-width: 400px) {
     .container { padding: 0 14px; }
     .char-title { font-size: 1.95rem; }
@@ -2008,6 +2149,11 @@
         <li><a href="#friends" class="focus-ring">友链</a></li>
         <li><a href="#contact" class="focus-ring">联系</a></li>
       </ul>
+      <a class="blog-entry focus-ring" id="blogJump" href="blog.html"
+         title="星际日志" aria-label="星际日志">
+        <span class="blog-entry-star" aria-hidden="true">✧</span>
+        博客
+      </a>
       <button class="theme-toggle focus-ring" id="themeToggle" type="button"
               title="切换主题" aria-label="深色模式" aria-pressed="false">🌙</button>
     </div>
@@ -2098,7 +2244,7 @@
 
           <div class="version-badge focus-ring" id="versionBadge"
                role="button" tabindex="0"
-               title="站点版本 v3.2.11">v3.2.11</div>
+               title="站点版本 v3.3.0">v3.3.0</div>
         </div>
 
         <div class="reveal">
@@ -2203,6 +2349,12 @@
               <span class="timeline-date">2026 年 11 月 17 日</span>
               <h3>为MacOS配置Yabai</h3>
               <p>为MacOS配置Yabai，实现平铺式桌面环境</p>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="timeline-date">2026 年 12 月 13 日</span>
+              <h3>在Ti Nspire上安装nBoot与ControlX</h3>
+              <p>在Ti Nspire上安装nBoot与ControlX，实现更丰富的体验</p>
             </article>
 
             <article class="timeline-item reveal is-active">
@@ -2571,6 +2723,13 @@
   </a>
 </div>
 
+<!-- ==================== 博客跃迁覆盖层（点入口时才动） ==================== -->
+<div class="warp" id="warp" aria-hidden="true">
+  <canvas class="warp-canvas" id="warpCanvas"></canvas>
+  <div class="warp-halo"></div>
+  <div class="warp-flash"></div>
+</div>
+
 <script>
   /* ============================================================
      应用主逻辑（IIFE 隔离作用域）
@@ -2614,9 +2773,11 @@
         } catch (e) {}
       };
 
-      // 跳到学术页的链接带上当前主题，存档读不到时也能保持一致
+      // 跳到副页的链接带上当前主题，存档读不到时也能保持一致
       const syncLinks = (theme) => {
-        document.querySelectorAll('a[href^="academic.html"], a[href^="now.html"]').forEach((link) => {
+        document.querySelectorAll(
+          'a[href^="academic.html"], a[href^="now.html"], a[href^="blog.html"]'
+        ).forEach((link) => {
           const target = (link.getAttribute('href') || '').split('?')[0];
           link.setAttribute('href', target + '?theme=' + theme);
         });
@@ -2736,7 +2897,8 @@
         });
       };
 
-      return { init };
+      // paint 只画、commit 画完写存档：博客入口要落盘，回首页也保持深色
+      return { init, paint, commit, current };
     })();
 
     /* ----------------------------------------------------------
@@ -3274,6 +3436,192 @@
 
         const now = $('#nowJump');
         if (now) bind(now, 'is-now', 'now-transition');
+
+        // 前进/后退从缓存里恢复页面时，把盖在页面上的转场层清掉
+        window.addEventListener('pageshow', (event) => {
+          if (!event.persisted) return;
+          const wipe = document.querySelector('.page-wipe, .theme-wipe');
+          if (wipe) wipe.remove();
+          const warp = $('#warp');
+          if (warp) warp.classList.remove('is-active');
+        });
+      };
+
+      return { init };
+    })();
+
+    /* ----------------------------------------------------------
+       模块 4.92：首页 → 博客（先转深色，再走一次跃迁）
+       ------------------------------------------------------------
+       星星在 canvas 上按「离中心的距离」跑，不是真的 3D：
+       越往外跑得越快（透视感），尾巴就是这一帧走过的距离；
+       速度从 70 一路加到 4200 左右，最后一段几乎来不及看清。
+       ============================================================ */
+    const BlogJump = (() => {
+      const link = $('#blogJump');
+      const warp = $('#warp');
+      const canvas = $('#warpCanvas');
+      const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      const reduce = () => window.matchMedia
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const COUNT = 320;
+      const JUMP_AT = 1180;     // 白光盖满前后跳转，正好藏住换页
+
+      const view = { w: 0, h: 0, cx: 0, cy: 0, maxR: 1 };
+      let stars = [];
+      let raf = 0;
+      let startedAt = 0;
+      let lastFrame = 0;
+      let running = false;
+
+      const rand = (min, max) => min + Math.random() * (max - min);
+
+      const spawn = (star, atEdge) => {
+        star.a = rand(0, Math.PI * 2);
+        // 面积均匀：开根号，不然星星全挤在中心
+        star.r = atEdge ? rand(0, view.maxR * 0.04) : Math.sqrt(Math.random()) * view.maxR;
+        star.k = rand(0.8, 1.25);
+        star.warm = Math.random() < 0.12;
+      };
+
+      const seed = () => {
+        stars = [];
+        for (let i = 0; i < COUNT; i += 1) {
+          const star = { a: 0, r: 0, k: 1, warm: false };
+          spawn(star, false);
+          stars.push(star);
+        }
+      };
+
+      const resize = () => {
+        if (!canvas || !ctx) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        view.w = window.innerWidth;
+        view.h = window.innerHeight;
+        view.cx = view.w / 2;
+        view.cy = view.h / 2;
+        view.maxR = Math.hypot(view.w, view.h) * 0.52;
+
+        canvas.width = Math.round(view.w * dpr);
+        canvas.height = Math.round(view.h * dpr);
+        canvas.style.width = view.w + 'px';
+        canvas.style.height = view.h + 'px';
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = 'round';
+      };
+
+      const frame = (now) => {
+        const elapsed = now - startedAt;
+        const dt = Math.min(0.05, Math.max(0.006, (now - lastFrame) / 1000));
+        lastFrame = now;
+
+        // 前 820ms 慢慢飘，之后速度按三次方往上顶
+        const ramp = Math.min(elapsed / 820, 1);
+        const speed = 70 + 4200 * Math.pow(ramp, 3);
+
+        ctx.clearRect(0, 0, view.w, view.h);
+        ctx.globalCompositeOperation = 'lighter';
+
+        for (let i = 0; i < stars.length; i += 1) {
+          const star = stars[i];
+          const far = star.r / view.maxR;                    // 0 中心 → 1 边缘
+          const step = speed * (0.3 + 0.7 * far) * star.k * dt;
+          const from = star.r;
+
+          star.r += step;
+
+          if (star.r > view.maxR) {                          // 跑出画面，回到中心重来
+            spawn(star, true);
+            continue;
+          }
+
+          const cos = Math.cos(star.a);
+          const sin = Math.sin(star.a);
+          const x1 = view.cx + cos * star.r;
+          const y1 = view.cy + sin * star.r;
+          // 尾巴往回多拉两帧，速度越快越长
+          const tailR = Math.max(0, from - step * 1.8);
+          const x0 = view.cx + cos * tailR;
+          const y0 = view.cy + sin * tailR;
+
+          const alpha = Math.min(1, 0.22 + far * 1.15);
+          const width = 0.9 + Math.pow(far, 1.4) * 2.4;
+
+          ctx.strokeStyle = star.warm
+            ? 'rgba(255, 245, 230, ' + alpha.toFixed(3) + ')'
+            : 'rgba(212, 226, 255, ' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.stroke();
+
+          // 越靠边越亮，再补一颗亮核
+          if (far > 0.45) {
+            ctx.fillStyle = 'rgba(255, 255, 255, ' + Math.min(1, far * 1.2).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(x1, y1, Math.max(0.9, width * 0.8), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        raf = requestAnimationFrame(frame);
+      };
+
+      const stop = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      };
+
+      const go = () => {
+        if (running) return;
+        running = true;
+
+        // 第一步：切深色。写存档，博客页和之后回首页都按深色走
+        if (Theme.current() !== 'dark') Theme.commit('dark');
+
+        try { sessionStorage.setItem('blog-transition', '1'); } catch (e) {}
+
+        const jump = () => { window.location.href = 'blog.html?theme=dark'; };
+
+        // 关了动效的访客：切完深色直接进去
+        if (reduce() || !warp || !ctx) {
+          setTimeout(jump, 220);
+          return;
+        }
+
+        warp.classList.add('is-active');
+        resize();
+        seed();
+
+        startedAt = performance.now();
+        lastFrame = startedAt;
+        raf = requestAnimationFrame(frame);
+
+        setTimeout(jump, JUMP_AT);
+      };
+
+      const init = () => {
+        if (!link) return;
+
+        link.addEventListener('click', (event) => {
+          // 新标签页、鼠标中键、带修饰键的点击都按浏览器默认行为处理
+          if (event.defaultPrevented || event.button !== 0) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          go();
+        });
+
+        // 前进/后退回到被缓存的本页时，把罩子收掉、动画停掉
+        window.addEventListener('pageshow', (event) => {
+          if (!event.persisted) return;
+          stop();
+          running = false;
+          if (warp) warp.classList.remove('is-active');
+        });
       };
 
       return { init };
@@ -3352,6 +3700,7 @@
       TagPanel.init();
       Devices.init();
       PageTransition.init();
+      BlogJump.init();
       PageEnter.init();
       PWA.init();
     };

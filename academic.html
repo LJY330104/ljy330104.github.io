@@ -1373,7 +1373,7 @@
 
       // 回首页的链接带上当前主题；页脚链接会被语言切换重绘，所以由 langchange 再同步一次
       const syncLinks = (theme) => {
-        document.querySelectorAll('a[href^="index.html"], a[href^="now.html"]').forEach((link) => {
+        document.querySelectorAll('a[href^="index.html"], a[href^="now.html"], a[href^="blog.html"]').forEach((link) => {
           const target = (link.getAttribute('href') || '').split('?')[0];
           link.setAttribute('href', target + '?theme=' + theme);
         });

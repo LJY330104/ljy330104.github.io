@@ -1075,6 +1075,7 @@
           <span class="doing-tag">Pioneer</span>
           <h3>Pioneer计划</h3>
           <p>Pioneer Research Institute 是一个美国的研究项目</p>
+        </article>
       </div>
     </section>
 
@@ -1312,7 +1313,7 @@
 
       // 页内跨页链接都带上当前主题，存档读不到时也能保持一致
       const syncLinks = (theme) => {
-        document.querySelectorAll('a[href^="index.html"], a[href^="academic.html"]').forEach((link) => {
+        document.querySelectorAll('a[href^="index.html"], a[href^="academic.html"], a[href^="blog.html"]').forEach((link) => {
           const target = (link.getAttribute('href') || '').split('?')[0];
           link.setAttribute('href', target + '?theme=' + theme);
         });
