@@ -14,7 +14,7 @@
       不版本号 +1 的话，老访客会一直看着旧缓存。
    ============================================================ */
 
-const CACHE_VERSION = 'v3.4.0';
+const CACHE_VERSION = 'v3.5.0';
 const CACHE_PREFIX = 'yyy-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -26,7 +26,10 @@ const PRECACHE = [
   './academic.html',
   './now.html',
   './blog.html',
-  './content/posts.json',
+  './blog.css',
+  './blog.js',
+  './content/posts.js',
+  './websrc/earth.svg',
   './manifest.json',
   './websrc/favicon-32.png',
   './websrc/favicon.ico',

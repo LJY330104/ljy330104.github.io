@@ -1,3 +1,6 @@
+/* 正文片段：模板字符串里只写 .prose 的内容；正文里别出现反引号和 ${。 */
+window.BLOG_BODIES = window.BLOG_BODIES || {};
+window.BLOG_BODIES["2026-12-14-quotes"] = `
 <p>我不高兴是指精神的我<br>
     我发烧了是指肉身的我<br>
     我想自杀是精神的我想杀死肉身的我<br>
@@ -21,3 +24,4 @@
     <br>
     <br>
     ——摘自Re: 哔哩终端关于界面彩蛋</p>
+`;
