@@ -18,7 +18,7 @@ window.BLOG_INDEX = {
       "title": "一些思考",
       "excerpt": "一些思考",
       "file": "content/posts/2026-12-16-life-of-AI.js"
-    }
+    },
     {
       "id": "2026-12-14-quotes",
       "date": "2026.12.14",

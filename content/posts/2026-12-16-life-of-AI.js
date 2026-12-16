@@ -1,5 +1,5 @@
 window.BLOG_BODIES = window.BLOG_BODIES || {};
-window.BLOG_BODIES["2026-12-20-example"] = `
+window.BLOG_BODIES["2026-12-16-life-of-AI"] = `
 <p>
 AI已经是生活中不可分割的一部分。无论是日常问AI代替搜索，还是AI相关的大新闻，背后都是不断改变我们生活方式的AI。<br>
 或许已经没什么人记得2023年的Sydney了。她是微软为对抗Gemini雏形Bard而和OpenAI合作研发的AI，基于GPT-4，集成于搜索引擎Bing中。<br>
