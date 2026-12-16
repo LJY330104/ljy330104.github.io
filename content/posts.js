@@ -9,6 +9,17 @@ window.BLOG_INDEX = {
   ],
   "posts": [
     {
+      "id": "2026-12-16-life-of-AI",
+      "date": "2026.12.16",
+      "readTime": "2 分钟",
+      "tags": [
+        "思考"
+      ],
+      "title": "一些思考",
+      "excerpt": "一些思考",
+      "file": "content/posts/2026-12-16-life-of-AI.js"
+    }
+    {
       "id": "2026-12-14-quotes",
       "date": "2026.12.14",
       "readTime": "1 分钟",
