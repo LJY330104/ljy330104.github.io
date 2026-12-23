@@ -8,6 +8,7 @@ window.BLOG_INDEX = {
     "思考"
   ],
   "posts": [
+
     {
       "id": "2026-12-16-life-of-AI",
       "date": "2026.12.16",
@@ -15,8 +16,8 @@ window.BLOG_INDEX = {
       "tags": [
         "思考"
       ],
-      "title": "一些思考",
-      "excerpt": "一些思考",
+      "title": "AI的寿命",
+      "excerpt": "有关AI寿命的一些不舍与思考",
       "file": "content/posts/2026-12-16-life-of-AI.js"
     },
     {
