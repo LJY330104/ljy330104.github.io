@@ -840,6 +840,8 @@
     .reveal { opacity: 1; transform: none; }
   }
 </style>
+<!-- 亮暗切换按钮新版：放在所有旧样式之后，页面加载完成后再替换旧按钮外观 -->
+<link rel="stylesheet" href="theme-switch.css" fetchpriority="low">
 </head>
 <body class="no-js">
 <div class="page-enter" id="pageEnter" aria-hidden="true"></div>
@@ -1463,6 +1465,8 @@
 
         btn.addEventListener('click', () => {
           const next = current() === 'dark' ? 'light' : 'dark';
+          // 新版外观直接整体换色，避免圆形扩散过程中下半页还停留在旧主题
+          if (btn.classList.contains('theme-switch')) { commit(next); return; }
           const rect = btn.getBoundingClientRect();
           ripple(next, {
             x: rect.left + rect.width / 2,
@@ -1640,6 +1644,9 @@
     PageTransition.init();
   })();
 </script>
+
+<!-- 亮暗切换按钮新版：最低优先级加载，load 之后才替换旧版 -->
+<script src="theme-switch.js" defer fetchpriority="low"></script>
 
 </body>
 </html>

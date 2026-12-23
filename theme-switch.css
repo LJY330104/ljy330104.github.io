@@ -1,0 +1,172 @@
+/* ============================================================
+   亮暗切换按钮（新版）
+   ------------------------------------------------------------
+   参考：https://cloud.tencent.com.cn/developer/article/2301236
+   整个按钮只有一个标签：太阳/月亮由 ::before 绘制，云朵/星星与
+   光晕由 ::after 的多重 box-shadow 绘制，背景用 200% 宽的渐变
+   在日/夜两半之间滑动。
+
+   本文件放在所有旧样式之后；旧按钮加上 .theme-switch 类后才生效，
+   替换动作由 theme-switch.js 在页面加载完成后执行。
+   ============================================================ */
+
+.theme-toggle.theme-switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 22em;
+  height: 9em;
+  padding: 0;
+  border: 0;
+  border-radius: 9em;
+  /* 1em 相当于教程里的 10px；3.4px 时整颗按钮约为 75×31 */
+  font-size: 3.4px;
+  line-height: 0;
+  color: transparent;
+  text-indent: -9999px;
+  white-space: nowrap;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 2em, #fff, #fff .6em, transparent .7em, transparent),
+    radial-gradient(circle at 35% 4.5em, #fff, #fff .1em, transparent .2em, transparent),
+    radial-gradient(circle at 10% 7em, #fff, #fff .25em, transparent .35em, transparent),
+    radial-gradient(circle at 25% 1.5em, #fff, #fff .3em, transparent .4em, transparent),
+    radial-gradient(circle at 15% 5em, #fff, #fff .15em, transparent .25em, transparent),
+    radial-gradient(circle at 30% 7.5em, #fff, #fff .5em, transparent .6em, transparent),
+    radial-gradient(circle at 5% 3em, #fff, #fff .05em, transparent .15em, transparent),
+    radial-gradient(circle at 25% 6em, #fff, #fff .05em, transparent .15em, transparent),
+    radial-gradient(circle at 7% 3.5em, #fff, #fff .05em, transparent .15em, transparent),
+    linear-gradient(90deg, #2b303e, #2b303e 50%, #5a81b4 50%, #5a81b4);
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  box-shadow:
+    0 -.3em .4em #999,
+    inset 0 .3em .5em #333,
+    0 .4em .4em #ffe,
+    inset 0 -.3em .5em #ddd;
+  transition: background-position .5s, box-shadow .5s;
+  -webkit-tap-highlight-color: transparent;
+  /* 旧脚本会按压缩放按钮，这里统一交给场景动画。 */
+  transform: none !important;
+}
+
+.theme-toggle.theme-switch::before,
+.theme-toggle.theme-switch::after {
+  content: "";
+  position: absolute;
+  transition: .5s all;
+}
+
+/* 太阳 / 月亮 */
+.theme-toggle.theme-switch::before {
+  z-index: 1;
+  width: 7.5em;
+  height: 7.5em;
+  inset: .75em;
+  border-radius: 50%;
+  background: #e9cb50;
+  box-shadow:
+    0 0 .5em #333,
+    inset .2em .2em .3em #f8f4e4,
+    inset -.2em -.2em .3em #665613;
+  transform: translateX(0);
+}
+
+/* 日间：光晕 + 白/蓝云朵 */
+.theme-toggle.theme-switch::after {
+  width: 7em;
+  height: 7em;
+  inset: 1em;
+  border-radius: 50%;
+  box-shadow:
+    1em 6em 0 1em #fff,
+    6.5em 6em 0 .5em #fff,
+    9.5em 7em 0 1em #fff,
+    13.5em 4.5em 0 .5em #fff,
+    17em 3.5em 0 1em #fff,
+    19.5em -.5em 0 1em #fff,
+    -1em 0 0 5em rgba(255, 255, 255, .2),
+    1.5em 0 0 5em rgba(255, 255, 255, .15),
+    4em 0 0 5em rgba(255, 255, 255, .21),
+    1em 4em 0 1em #abc1d9,
+    7em 3.5em 0 1em #abc1d9,
+    9.5em 4em 0 1em #abc1d9,
+    13.5em 2em 0 1em #abc1d9,
+    15.5em 1.5em 0 1em #abc1d9,
+    19em -2em 0 1em #abc1d9;
+  transform: translateX(0);
+}
+
+.theme-toggle.theme-switch:hover::before {
+  filter: contrast(90%) brightness(110%);
+  transform: translateX(0) scale(1.05);
+}
+
+.theme-toggle.theme-switch:focus-visible {
+  outline: 3px solid var(--md-primary, #39C5BB);
+  outline-offset: 3px;
+}
+
+/* 夜间：换上月亮与陨石坑，云朵淡出，背景滑到有星星的左半边 */
+.theme-toggle.theme-switch.active {
+  background-position: 0 0;
+  /* 夜间连上下边缘的拟物高光一起压暗，避免下半圈仍泛白 */
+  box-shadow:
+    0 -.3em .4em #0d1211,
+    inset 0 .3em .5em #050808,
+    0 .35em .5em rgba(0, 0, 0, .55),
+    inset 0 -.3em .5em rgba(111, 128, 142, .22);
+}
+
+.theme-toggle.theme-switch.active::before {
+  transform: translateX(13em);
+  background:
+    radial-gradient(circle at 50% 2em, #939aa5, #939aa5 .65em, transparent .7em, transparent),
+    radial-gradient(circle at 35% 4.5em, #939aa5, #939aa5 1.15em, transparent 1.2em, transparent),
+    radial-gradient(circle at 72% 5em, #939aa5, #939aa5 .85em, transparent .9em, transparent),
+    radial-gradient(#cbcdda, #cbcdda);
+}
+
+.theme-toggle.theme-switch.active:hover::before {
+  transform: translateX(13em) scale(1.05);
+}
+
+.theme-toggle.theme-switch.active::after {
+  transform: translateX(13em);
+  box-shadow:
+    1em 6em 0 1em transparent,
+    6.5em 6em 0 .5em transparent,
+    9.5em 7em 0 1em transparent,
+    13.5em 4.5em 0 .5em transparent,
+    17em 3.5em 0 1em transparent,
+    19.5em -.5em 0 1em transparent,
+    -1em 0 0 5em rgba(110, 140, 180, .14),
+    -1.5em 0 0 5em rgba(110, 140, 180, .16),
+    -4em 0 0 5em rgba(110, 140, 180, .18),
+    1em 4em 0 1em transparent,
+    7em 3.5em 0 1em transparent,
+    9.5em 4em 0 1em transparent,
+    13.5em 2em 0 1em transparent,
+    15.5em 1.5em 0 1em transparent,
+    19em -2em 0 1em transparent;
+}
+
+/* 手机端缩小一点，避免顶栏被撑开 */
+@media (max-width: 768px) {
+  .theme-toggle.theme-switch {
+    font-size: 2.9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle.theme-switch,
+  .theme-toggle.theme-switch::before,
+  .theme-toggle.theme-switch::after {
+    transition-duration: .01ms !important;
+  }
+}
